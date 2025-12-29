@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Καλά Χριστούγεννα</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#00111a, #003);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* ΜΗΝΥΜΑ */
+.message {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 3em;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px red; }
+  to { text-shadow: 0 0 25px gold; }
+}
+
+/* ΔΕΝΤΡΟ */
+.tree {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 260px;
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom: 180px solid #0a5;
+  margin: -40px auto;
+}
+
+.trunk {
+  width: 40px;
+  height: 40px;
+  background: #663300;
+  margin: auto;
+  margin-top: 40px;
+}
+
+/* ΦΩΤΑΚΙΑ */
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  animation: blink 1.5s infinite alternate;
+  box-shadow: 0 0 8px currentColor;
+}
+
+@keyframes blink {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ΧΙΟΝΙ */
+.snow {
+  position: absolute;
+  top: -10px;
+  color: white;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="message">🎄 Καλά Χριστούγεννα 🎄</div>
+
+<!-- ΠΡΟΣΟΧΗ: id="tree" -->
+<div class="tree" id="tree">
+  <div class="triangle"></div>
+  <div class="triangle"></div>
+  <div class="triangle"></div>
+  <div class="trunk"></div>
+</div>
+
+<script>
+/* ΦΩΤΑΚΙΑ ΠΑΝΩ ΣΤΟ ΔΕΝΤΡΟ */
+const tree = document.getElementById("tree");
+const colors = ["red", "yellow", "blue", "pink", "orange", "cyan"];
+
+const treeHeight = 180;
+const treeHalfWidth = 120;
+
+for (let i = 0; i < 70; i++) {
+  const light = document.createElement("div");
+  light.className = "light";
+
+  // τυχαίο ύψος μέσα στο τρίγωνο
+  const y = Math.random() * treeHeight;
+
+  // όσο ανεβαίνουμε, τόσο μικραίνει το πλάτος
+  const halfWidthAtY = treeHalfWidth * (1 - y / treeHeight);
+
+  // x ΜΟΝΟ μέσα στο τρίγωνο
+  const x =
+    treeHalfWidth +
+    (Math.random() * 2 - 1) * halfWidthAtY;
+
+  light.style.top = y + "px";
+  light.style.left = x + "px";
+  light.style.background =
+    colors[Math.floor(Math.random() * colors.length)];
+  light.style.animationDelay = Math.random() * 2 + "s";
+
+  tree.appendChild(light);
+
+/* ΧΙΟΝΙ */
+for (let i = 0; i < 40; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = Math.random() * 20 + 10 + "px";
+  snow.style.animationDuration = 5 + Math.random() * 5 + "s";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
